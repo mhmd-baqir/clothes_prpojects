@@ -1,0 +1,157 @@
+# Generic reusable defaults. Copy and customize per project.
+projectProfile:
+  name: generic-project
+  profileSchemaVersion: 1
+  skillActivation:
+    mode: selective
+    loadBodiesOnDemand: true
+    maxSkillsPerTask: 5
+    recordRoutingForSubstantialTasks: true
+    recordTaskMinChars: 80
+    routingLogPath: docs/agent/skill-routing.jsonl
+    tokenLogPath: docs/agent/token-usage.jsonl
+    applyUiRulesOnlyWhenUiExists: true
+    applyLocalizationOnlyWhenUserFacingTextExists: true
+    applyPhoneRulesOnlyWhenPhoneInputExists: true
+    applyMvpOnlyForNewProductProjects: true
+    applyPlaywrightOnlyWhenRequestedOrInstalled: true
+  agent:
+    maxRepairAttempts: 3
+    maxValidationRounds: 2
+    stopOnRepeatedFailure: true
+    askBeforeBroadRefactor: true
+  sdd:
+    enabled: true
+    askAtProjectStart: true
+    waitForUserChoice: true
+    defaultMode: ask
+    allowedModes: [full, fast, selected-features, opt-out]
+    createArtifactsOnDemand: true
+    specsDirectory: docs/specs
+  projectSelection:
+    mode: ask
+    requireExplicitChoice: true
+    askBeforeCreatingDirectories: true
+    allowedShapes: [app-only, web-only, dashboard-web, dashboard-app]
+    dashboardTechnologyChoices: [react, nextjs, vue-nuxt, angular, svelte-sveltekit, solid, other]
+    webTechnologyChoices: [react-vite, nextjs, vue-nuxt, angular, svelte-sveltekit, astro, static-html-css-js, other]
+    mobileTechnologyChoices: [flutter, react-native-expo, android-kotlin, ios-swift, dotnet-maui, ionic-capacitor, other]
+    backendTechnologyChoices: [supabase, firebase, custom-api, serverless-functions, other]
+    simulationTechnology: react-web
+  locale:
+    languages: [ar, en]
+    rtl: true
+    supportLtr: true
+    enforceWesternDigits: true
+    requireCompleteTranslations: true
+    hideTechnicalKeys: true
+    userFacingTone: administrative-professional
+  stack:
+    dashboardFramework: configurable
+    webFramework: configurable
+    mobileFramework: configurable
+    cssFramework: configurable
+    componentLibrary: configurable
+    iconLibrary: lucide-react
+    backendPlatform: configurable
+    backendRuntime: configurable
+    backendFramework: configurable
+    database: configurable
+    apiStyle: rest
+    runtimeValidation: required
+  projectStructure:
+    enabled: true
+    directories: [dashboard, web, mobile, supabase, MVP, docs]
+    mvpDirectories: [MVP/dashboard, MVP/web, MVP/mobile]
+    phaseOrder: [MVP, dashboard, web, mobile, supabase]
+    allowMvpChangesAfterArchive: false
+    archivePath: docs/MVP-archive.zip
+    archiveRecordPath: docs/MVP-ARCHIVE.md
+    exceptionsRequireExplicitRequest: true
+  mvp:
+    enabled: true
+    responsiveTargets: [mobile, tablet, desktop, wide]
+    useReact: true
+    useTailwind: true
+    useShadcn: true
+    useLucide: true
+    requireSkeletonScreens: true
+    includeLoadingEmptyErrorStates: true
+    designQuality: current-professional-responsive
+  dashboard:
+    requireSkeletonScreens: true
+    requireAsyncLoadingStates: true
+  web:
+    requireSkeletonScreens: true
+    requireAsyncLoadingStates: true
+  mobile:
+    requireLoadingStates: true
+  ui:
+    minimumFontSize: 13
+    defaultFontFamily: Tajawal
+    fontFamilyFallback: sans-serif
+    dialogPolicy: custom-only
+    requiredFieldIndicator: start-border
+    allowRequiredFieldAsterisk: false
+    searchableDropdownThreshold: 10
+    overlayStackingContext: shared-portal
+    modalRadiusPx: 10
+    fieldRadiusPx: 7
+    sidebarStyle: borderless
+    nowrapOverflowBehavior: gentle-marquee
+    loading:
+      strategy: delayed-skeleton
+      skeleton:
+        enabled: true
+        showAfterMs: 150
+        minimumVisibleMs: 200
+        noArtificialDelay: true
+        preserveCachedContent: true
+        preventLayoutShift: true
+        respectReducedMotion: true
+  navigation:
+    preservePageOnReload: true
+    persistRouteState: true
+    persistFiltersAndTabs: true
+    allowFullPageReloadForCrud: false
+    mutationStrategy: client-state-or-query-invalidation
+  phone:
+    enabled: true
+    country: IQ
+    prefix: "+964"
+    digitsOnly: true
+    localDigits: { withLeadingZero: 11, withoutLeadingZero: 10 }
+  environment:
+    autoInstallDependencies: true
+    autoInstallOnlyForRequiredTools: true
+    autoInstallOnUnrelatedTasks: false
+    packageManager: detect
+  projectMap:
+    enabled: true
+    updateAfterTask: true
+    updateAfterNonStructuralChanges: false
+    structuralChangeIndicators: [new-file, deleted-file, moved-file, architecture, command, integration]
+    command: auto-detect
+  testing:
+    visualRegression: enabled-when-ui-changes
+    browserMatrix: [chromium, firefox, webkit]
+    browserMatrixMode: targeted
+    requireStableScreenshots: true
+  security:
+    dependencyAudit: on-request-or-release
+    secretScan: on-request-or-release
+    failOnSeverity: high
+  quality:
+    maxFileLines: 300
+    accessibilityTarget: WCAG-2.2-AA
+    requiredChecks: [format, lint, typecheck, unit, integration, e2e, build]
+    definitionOfDone: required
+  automation:
+    validateProfileCommand: node scripts/validate-project-profile.mjs
+    validateSkillsCommand: node scripts/validate-skills.mjs
+    routeSkillsCommand: node scripts/route-skills.mjs
+    initializeCommand: node scripts/initialize-project.mjs
+    freezeMvpCommand: node scripts/freeze-mvp.mjs
+    verifyMvpCommand: node scripts/verify-mvp-integrity.mjs
+    securityAuditCommand: node scripts/security-audit.mjs
+    browserMatrixCommand: node scripts/run-browser-matrix.mjs

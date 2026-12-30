@@ -1,0 +1,22 @@
+/* يجب قراءة ملف قواعد كتابة الكود قبل كتابة أي سطر في الملف */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+  }
+
+  body {
+    background-color: #f6f6f7;
+    color: #141416;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #0e0e10;
+    color: #f4f4f5;
+  }
+}

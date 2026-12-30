@@ -1,0 +1,41 @@
+# Generic Agent Skills & Engineering Standards
+
+## Profile-driven configuration
+- Canonical reusable skills live in `.agent-skills/`.
+- Load `.agent-skills/profiles/project-profile.yaml`, or a project-specific profile when present, before applying configurable rules.
+- Project-specific domain rules belong in a separate profile or domain skill; do not hard-code them into generic skills.
+- `EDGE_FUNCTIONS_GUIDE.md` is the shared-hosting integration guide for Supabase Edge Functions; read it only when the task touches `supabase/functions`, Deno workers, the shared gateway, or project Schema isolation.
+- Resolve instruction conflicts in this order: latest explicit user request, explicit profile exception, project skill, generic skill, profile default, general convention.
+- At the beginning of every new project, activate `spec-driven-development`, ask the user to choose Full SDD, Fast SDD, Selected Features, or No SDD, and wait for the answer before creating project files or folders. Do not create specification artifacts unless the chosen mode and task scope require them.
+- Route each task selectively and load skill bodies on demand; activate no more than the configured skill limit unless a documented dependency requires expansion.
+- Use semantic task scoring rather than broad keyword activation; log routing and estimated instruction tokens only for substantial tasks.
+
+## Universal defaults
+- Default all projects to Arabic and English, RTL with LTR support, Western digits, complete translations, hidden technical keys, and administrative-professional user-facing language; override these values in the project profile when needed.
+- Default the UI stack to Tailwind CSS, shadcn components, and lucide-react icons.
+- Require adaptive Skeleton loading states in asynchronous `MVP/` and `frontend/` screens; show them only after the configured real-delay threshold, never add artificial delays, and preserve fast content and cached data.
+- Default user-facing UI typography to Tajawal with a configured fallback; override the font in the project profile when required.
+- Preserve the active page, route state, filters, tabs, and relevant scroll context after reload; do not redirect to the home page by default.
+- Perform create, update, and delete operations through application state or data APIs without full-page reloads; preserve the current context and handle pending, success, validation, and failure states.
+- Use custom accessible dialogs when `ui.dialogPolicy: custom-only`.
+- Do not use asterisks for required fields when `ui.allowRequiredFieldAsterisk: false`; use the configured indicator.
+- Apply the configured phone policy by default (`+964`, digits-only, and 11/10 local digits); replace or disable it in the project profile when needed.
+- Use the configured dropdown threshold; default is 10.
+- Run dependency setup only according to `environment.autoInstallDependencies` and preserve lockfiles.
+- Never install tools for an unrelated task; auto-install only missing tools required by the current task and stop after the configured repair limit.
+- Run visual regression only when a stable UI surface changes, security audit only on request or release, and the browser matrix only when Playwright is configured and cross-browser verification is needed.
+- Read and update `PROJECT_MAP.md` according to `projectMap.enabled` and `projectMap.updateAfterTask`.
+- Apply `quality.maxFileLines` to source-code files in every project; the generic profile defaults to 300 lines and project profiles may override it deliberately.
+- At initialization, create `frontend/`, `backend/`, `MVP/`, and `docs/`; work in `MVP/` first until the responsive simulation and design are complete.
+- Use React, Tailwind CSS, shadcn, and lucide-react for the MVP by default, including responsive mobile/tablet/desktop/wide layouts and skeleton, loading, empty, and error states.
+- Before starting `frontend/` or `backend/`, compress `MVP/` to the configured archive, record its checksum in `docs/MVP-ARCHIVE.md`, and freeze MVP permanently. Never modify MVP afterward unless the user explicitly requests an exception.
+- Before relying on settings, run `node scripts/validate-project-profile.mjs`; initialize with `node scripts/initialize-project.mjs` when the project is new.
+- At the MVP-to-production boundary, run `node scripts/freeze-mvp.mjs` followed by `node scripts/verify-mvp-integrity.mjs`.
+
+## Quality gates
+- Validate external data at runtime.
+- Isolate failures and preserve unrelated UI or services.
+- Use secure, accessible, measurable, and testable implementations.
+- Avoid unauthorized deletions and preserve existing behavior unless the task explicitly changes it.
+- Do not declare work complete until scope, implementation, relevant checks, documentation, project-map updates, and remaining risks are addressed.
+- Update `PROJECT_MAP.md` only after structural or architectural changes, not after read-only, text-only, or isolated styling tasks.

@@ -1,0 +1,13 @@
+{
+  "name": "store-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:web": "npm --prefix MVP/web run dev",
+    "dev:dashboard": "npm --prefix MVP/dashboard run dev",
+    "dev:mobile": "npm --prefix MVP/mobile run dev",
+    "build:mvp": "npm --prefix MVP/web run build && npm --prefix MVP/dashboard run build && npm --prefix MVP/mobile run build",
+    "check:headers": "node scripts/check-file-headers.mjs",
+    "check:lines": "node scripts/check-line-limits.mjs"
+  }
+}
